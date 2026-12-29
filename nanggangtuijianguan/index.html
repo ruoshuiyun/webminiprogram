@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>南港推荐官</title>
+<style>
+:root{
+  --blue:#2563eb;
+  --blue-ink:#1d4ed8;
+  --blue-soft:#eef4ff;
+  --blue-line:#d8e4ff;
+  --ink:#111827;
+  --ink-2:#4b5563;
+  --gray:#8b93a1;
+  --line:#eceff4;
+  --bg:#f7f8fa;
+  --card:#ffffff;
+  --warn-bg:#fff8ec;
+  --warn-ink:#9a5b06;
+  --r:16px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro SC","PingFang SC","Helvetica Neue","Noto Sans SC","Microsoft YaHei",Arial,sans-serif;
+  font-size:15px;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+button,input,textarea{font-family:inherit;font-size:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+
+.app{max-width:920px;margin:0 auto;padding-bottom:36px}
+
+/* ---------- 顶部 ---------- */
+.hd{
+  position:sticky;top:0;z-index:20;
+  background:rgba(247,248,250,.92);
+  backdrop-filter:saturate(180%) blur(14px);
+  -webkit-backdrop-filter:saturate(180%) blur(14px);
+  border-bottom:1px solid var(--line);
+  padding:14px 16px 10px;
+}
+.hd-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+h1{margin:0;font-size:20px;line-height:1.25;font-weight:700;letter-spacing:-.2px}
+.sub{margin:4px 0 0;font-size:12.5px;color:var(--gray)}
+.acts{display:flex;gap:8px;flex:none;margin-top:2px}
+.ib{
+  width:36px;height:36px;border:1px solid var(--line);background:var(--card);
+  border-radius:11px;display:grid;place-items:center;color:var(--ink-2);
+  cursor:pointer;transition:background .16s,color .16s,border-color .16s;
+}
+.ib:hover{background:var(--blue-soft);color:var(--blue);border-color:var(--blue-line)}
+.ib:active{transform:scale(.96)}
+.ib svg{width:17px;height:17px;display:block}
+.ib.spin svg{animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* 搜索 */
+.search{
+  margin-top:12px;display:flex;align-items:center;gap:8px;
+  background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:0 10px;height:40px;transition:border-color .16s,box-shadow .16s;
+}
+.search:focus-within{border-color:var(--blue-line);box-shadow:0 0 0 3px rgba(37,99,235,.08)}
+.search svg{width:16px;height:16px;color:var(--gray);flex:none}
+.search input{border:0;outline:0;background:transparent;flex:1;min-width:0;height:100%;font-size:14px}
+.search input::placeholder{color:#aeb5c1}
+.clear{
+  border:0;background:#eef0f4;color:#6b7280;width:20px;height:20px;border-radius:50%;
+  font-size:13px;line-height:1;display:grid;place-items:center;cursor:pointer;flex:none;padding:0;
+}
+
+/* 分类 chips */
+.chips{display:flex;gap:8px;overflow-x:auto;margin-top:11px;padding-bottom:2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink-2);
+  padding:7px 14px;border-radius:999px;font-size:13px;font-weight:500;cursor:pointer;
+  transition:all .16s;white-space:nowrap;
+}
+.chip .n{opacity:.55;margin-left:4px;font-size:12px}
+.chip.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+.chip.on .n{opacity:.75}
+.chip:active{transform:scale(.97)}
+
+/* ---------- 提示条 ---------- */
+.banner{
+  margin:12px 16px 0;padding:11px 13px;border-radius:12px;
+  background:var(--warn-bg);color:var(--warn-ink);font-size:12.5px;line-height:1.55;
+  border:1px solid #f6e2bd;display:flex;gap:10px;align-items:flex-start;
+}
+.banner .bt{flex:1;min-width:0}
+.banner b{font-weight:600}
+.banner .bx{
+  border:1px solid #f0d7ac;background:#fff;color:var(--warn-ink);border-radius:8px;
+  padding:4px 9px;font-size:12px;cursor:pointer;flex:none;
+}
+.banner .more{margin-top:6px;color:#a07a3a;font-size:12px}
+.banner details summary{cursor:pointer;font-size:12px;color:#a07a3a;margin-top:5px;outline:none}
+
+/* ---------- 列表 ---------- */
+.grid{
+  display:grid;grid-template-columns:1fr;gap:11px;
+  padding:14px 16px 0;
+}
+@media(min-width:600px){.grid{grid-template-columns:1fr 1fr}}
+@media(min-width:900px){.grid{grid-template-columns:repeat(3,1fr)}}
+
+.card{
+  display:flex;gap:12px;align-items:flex-start;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  padding:14px;transition:border-color .16s,box-shadow .16s,transform .12s;
+  overflow:hidden;
+}
+.card:hover{border-color:var(--blue-line);box-shadow:0 6px 20px -12px rgba(37,99,235,.4)}
+.card:active{transform:scale(.995)}
+.card.na{opacity:.6;cursor:default}
+.avatar{
+  width:44px;height:44px;flex:none;border-radius:13px;
+  background:linear-gradient(160deg,#f2f7ff,#e6efff);
+  color:var(--blue);font-weight:700;font-size:18px;
+  display:grid;place-items:center;letter-spacing:.5px;
+  border:1px solid #e2ebff;
+  overflow:hidden;
+}
+.avatar img{width:100%;height:100%;object-fit:cover;border-radius:12px}
+.meta{flex:1;min-width:0}
+.tit{font-size:15px;font-weight:600;line-height:1.35;letter-spacing:-.1px;
+  display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.desc{
+  margin-top:4px;font-size:12.8px;color:var(--gray);line-height:1.5;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  min-height:0;
+}
+.desc:empty{display:none}
+.foot{margin-top:9px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dom{
+  font-size:11.5px;color:var(--ink-2);background:#f4f6fa;border-radius:6px;
+  padding:2px 7px;max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.tag{font-size:11.5px;color:var(--blue);background:var(--blue-soft);border-radius:6px;padding:2px 7px}
+.go{
+  margin-left:auto;color:var(--blue);font-size:12px;font-weight:600;
+  display:flex;align-items:center;gap:3px;
+}
+.go svg{width:12px;height:12px}
+
+/* 骨架屏 */
+.sk{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:flex;gap:12px}
+.sk i{display:block;background:linear-gradient(90deg,#f1f3f7 25%,#e9edf4 37%,#f1f3f7 63%);
+  background-size:400% 100%;animation:sh 1.3s ease infinite;border-radius:6px}
+.sk .a{width:44px;height:44px;border-radius:13px;flex:none}
+.sk .l{flex:1}
+.sk .l i{margin-bottom:8px}
+@keyframes sh{0%{background-position:100% 50%}100%{background-position:0 50%}}
+
+/* 空态 */
+.empty{padding:56px 24px;text-align:center;color:var(--gray);font-size:13.5px}
+.empty .em{font-size:26px;margin-bottom:8px;opacity:.55}
+.empty button{
+  margin-top:14px;border:1px solid var(--blue-line);background:var(--blue-soft);
+  color:var(--blue);border-radius:10px;padding:8px 16px;font-size:13px;cursor:pointer;
+}
+
+/* 页脚 */
+.ft{padding:20px 18px 8px;text-align:center;color:#a9b0bb;font-size:11.5px;line-height:1.7}
+.ft b{color:#8b93a1;font-weight:500}
+
+</style>
+</head>
+<body>
+
+<div class="app">
+  <!-- ===== 顶部：标题 / 刷新 / 设置 / 搜索 / 分类 ===== -->
+  <header class="hd">
+    <div class="hd-top">
+      <div>
+        <h1>南港推荐官</h1>
+        <p class="sub" id="sub">加载中…</p>
+      </div>
+      <div class="acts">
+        <button class="ib" id="btnRefresh" title="刷新数据" aria-label="刷新数据">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+      <input id="q" type="search" placeholder="搜索应用、网站或关键词" autocomplete="off">
+      <button class="clear" id="clearQ" hidden>✕</button>
+    </div>
+
+    <div class="chips" id="chips"></div>
+  </header>
+
+  <!-- ===== 数据提示条 ===== -->
+  <div class="banner" id="banner" hidden>
+    <div class="bt">
+      <div id="bannerText"></div>
+      <details id="bannerDetail">
+        <summary>为什么没拿到接口数据？</summary>
+        <div id="bannerReason" style="margin-top:6px"></div>
+      </details>
+    </div>
+    <button class="bx" id="btnRetry">重试</button>
+  </div>
+
+  <!-- ===== 推荐列表 ===== -->
+  <main class="grid" id="list" aria-live="polite"></main>
+
+  <!-- ===== 空态 ===== -->
+  <div class="empty" id="empty" hidden>
+    <div class="em">⌕</div>
+    <div id="emptyText">没有找到匹配的推荐</div>
+    <button id="btnReset">清空筛选条件</button>
+  </div>
+
+
+<script>
+
+/* =========================================================
+   1. 配置与状态
+   ========================================================= */
+
+const DEFAULT_CFG = {
+  api: 'https://svapi.633233.xyz/rsyk-api/index.php?r=open/docs',
+  key: 'AKJ39QKTL29DMELKVP4WXU',
+  proxy: ''
+};
+
+const cfg = Object.assign({}, DEFAULT_CFG);
+
+const state = {
+  items: [],
+  cats: [],
+  active: '全部',
+  q: '',
+  loading: true,
+  offline: false,
+  source: '',
+  reason: '',
+  updatedAt: ''
+};
+
+
+/* =========================================================
+   2. 接口地址拼装 + 请求
+   ========================================================= */
+function buildUrl(){
+  let u = (cfg.api || '').trim();
+  const k = (cfg.key || '').trim();
+  if (k && !/[?&]key=/.test(u)) u += (u.indexOf('?') >= 0 ? '&' : '?') + 'key=' + encodeURIComponent(k);
+  const p = (cfg.proxy || '').trim();
+  if (!p) return u;
+  return p.indexOf('%s') >= 0 ? p.replace('%s', encodeURIComponent(u)) : p + encodeURIComponent(u);
+}
+
+async function requestAPI(){
+  const url = buildUrl();
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 9000);
+  try{
+    const res = await fetch(url, { signal: ctrl.signal, cache: 'no-store' });
+    if(!res.ok) throw new Error('HTTP ' + res.status);
+    const json = await res.json();
+    if(json && json.code !== undefined && Number(json.code) !== 0) throw new Error(json.msg || ('code=' + json.code));
+    return json;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function extractList(json){
+  if(!json) return [];
+  if(Array.isArray(json)) return json;
+  if(Array.isArray(json.list)) return json.list;
+  if(json.data && Array.isArray(json.data.list)) return json.data.list;
+  if(json.data && Array.isArray(json.data)) return json.data;
+  return [];
+}
+
+/* =========================================================
+   3. 解析：【标题】…【简介】…【网址】…
+   ========================================================= */
+const TAG_RE = /【\s*(标题|简介|网址)\s*】/g;
+
+function parseContent(content){
+  const text = String(content || '').replace(/\r/g, '');
+  const out = [];
+  if(!text.trim()) return out;
+
+  // 用「【标题】」切段，逐段取 简介 / 网址
+  const segs = text.split(/【\s*标题\s*】/).slice(1);
+  segs.forEach(seg => {
+    const cut = seg.split(/【\s*(?:简介|网址)\s*】/);
+    const title = clean(cut[0]);
+    let desc = '', url = '';
+
+    const iBrief = seg.search(/【\s*简介\s*】/);
+    const iUrl   = seg.search(/【\s*网址\s*】/);
+    if(iBrief >= 0){
+      const end = iUrl > iBrief ? iUrl : seg.length;
+      desc = clean(seg.slice(iBrief + '【简介】'.length, end).replace(/^【\s*简介\s*】/, ''));
+    }
+    if(iUrl >= 0){
+      url = seg.slice(iUrl).replace(/^【\s*网址\s*】/, '').split(/[\s\n,，、;；]+/)[0] || '';
+    }
+    // 兜底：没有【标题】标签的行，用首个可读片段当标题
+    if(!title && !url) return;
+    if(title || url) out.push({ title: title || hostOf(url) || '未命名推荐', desc, url: url.trim() });
+  });
+
+  // 极端情况：整段没写【标题】但写了【网址】
+  if(!out.length){
+    const m = text.match(/【\s*网址\s*】([^\s,，]+)/);
+    if(m) out.push({ title: hostOf(m[1]) || '未命名推荐', desc: clean(text.replace(/【[^】]*】/g,'')).slice(0,80), url: m[1] });
+  }
+  return out;
+}
+
+function clean(s){
+  return String(s || '').replace(/^[\s,，、:：]+/, '').replace(/[\s,，、]+$/, '').trim();
+}
+
+function hostOf(url){
+  try{ return new URL(url).hostname.replace(/^www\./,''); }catch(e){ return ''; }
+}
+
+function parseRows(rows){
+  const cats = [];
+  const found = [];
+  const items = [];
+
+  (rows || []).forEach(row => {
+    const title = String(row.title || '').trim();
+    if(title === '分类'){                       // 分类清单行
+      String(row.content || '').split(/[,，、\s]+/).forEach(c => {
+        const v = c.trim();
+        if(v && cats.indexOf(v) < 0) cats.push(v);
+      });
+      return;
+    }
+    const m = title.match(/^分类\s*[:：]\s*(.+)$/);
+    if(!m) return;
+    const cat = m[1].trim();
+    if(!cat) return;
+    if(found.indexOf(cat) < 0) found.push(cat);
+    parseContent(row.content).forEach(it => {
+      items.push(Object.assign({}, it, { cat }));
+    });
+  });
+
+  // 分类顺序：优先接口里的「分类」清单顺序，再补实际出现的分类
+  const order = cats.concat(found.filter(c => cats.indexOf(c) < 0));
+
+  // 同一分类内按接口给的顺序展示，同名同链接去重
+  const seen = {};
+  const finalItems = items.filter(it => {
+    const key = it.cat + '|' + it.title + '|' + it.url;
+    if(seen[key]) return false;
+    seen[key] = 1;
+    return true;
+  });
+
+  return { cats: order, items: finalItems };
+}
+
+/* =========================================================
+   4. 加载流程
+   ========================================================= */
+async function load(showSkeleton){
+  if(showSkeleton !== false) renderSkeleton();
+  state.loading = true;
+  state.reason = '';
+
+  try{
+    const json = await requestAPI();
+    const rows = extractList(json);
+    if(!rows.length) throw new Error('接口返回空列表');
+    applyRows(rows, '接口实时数据');
+    state.offline = false;
+  }catch(err){
+    state.reason = friendlyError(err);
+    // 兜底：内置示例数据
+    applyRows(SNAPSHOT.data.list, '内置示例数据');
+    state.offline = true;
+  }
+
+  state.loading = false;
+  state.updatedAt = new Date().toLocaleString('zh-CN', { hour12: false });
+  render();
+}
+
+function applyRows(rows, source){
+  const parsed = parseRows(rows);
+  state.items = parsed.items;
+  state.cats = parsed.cats.filter(c => parsed.items.some(i => i.cat === c));
+  state.source = source;
+  if(state.active !== '全部' && state.cats.indexOf(state.active) < 0) state.active = '全部';
+}
+
+function friendlyError(err){
+  const msg = String((err && err.message) || err || '');
+  if(/Failed to fetch|NetworkError|Load failed/i.test(msg))
+    return '浏览器拒绝了这个请求：可能是接口暂时不可达、证书/跨域被拦截，或本页与接口协议不一致（https 页面请求 http 接口会被拦截）。';
+  if(/abort/i.test(msg)) return '请求超时（9 秒内没有响应），接口可能较慢或当前网络不通。';
+  if(/HTTP 5/i.test(msg)) return '接口服务端返回错误：' + msg + '，接口暂时不可用。';
+  if(/code=/.test(msg) || /Key/i.test(msg)) return msg + '，请检查设置里的应用 Key。';
+  return msg || '未知错误。';
+}
+
+/* =========================================================
+   5. 渲染
+   ========================================================= */
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function filtered(){
+  const q = state.q.trim().toLowerCase();
+  return state.items.filter(it => {
+    if(state.active !== '全部' && it.cat !== state.active) return false;
+    if(!q) return true;
+    return (it.title + ' ' + it.desc + ' ' + it.url + ' ' + it.cat).toLowerCase().indexOf(q) >= 0;
+  });
+}
+
+function renderSkeleton(){
+  $('empty').hidden = true;
+  $('banner').hidden = true;
+  $('list').innerHTML = Array.from({length: 6}).map(() => `
+    <div class="sk"><i class="a"></i><div class="l">
+      <i style="height:13px;width:58%"></i>
+      <i style="height:11px;width:88%"></i>
+      <i style="height:11px;width:42%"></i>
+    </div></div>`).join('');
+  $('sub').textContent = '正在读取接口数据…';
+}
+
+function render(){
+  // 副标题
+  const total = state.items.length;
+  const f = filtered();
+  let sub = '共 ' + total + ' 个推荐 · ' + state.cats.length + ' 个分类';
+  if(state.q.trim() || state.active !== '全部') sub = '筛出 ' + f.length + ' 个 / 共 ' + total + ' 个';
+  $('sub').textContent = sub;
+
+  // 提示条
+  if(state.offline){
+    $('banner').hidden = false;
+    $('bannerText').innerHTML = '当前展示的是<b>' + esc(state.source) + '</b>，不是接口最新内容。';
+    $('bannerReason').textContent = state.reason || '';
+  }else{
+    $('banner').hidden = true;
+  }
+
+  // 分类 chips
+  const chips = ['全部'].concat(state.cats);
+  $('chips').innerHTML = chips.map(c => {
+    const n = c === '全部' ? state.items.length : state.items.filter(i => i.cat === c).length;
+    return `<button class="chip${c === state.active ? ' on' : ''}" data-cat="${esc(c)}">${esc(c)}<span class="n">${n}</span></button>`;
+  }).join('');
+
+  // 列表
+  if(!f.length){
+    $('list').innerHTML = '';
+    $('empty').hidden = false;
+    $('emptyText').textContent = state.q.trim() ? '没有匹配「' + state.q.trim() + '」的推荐' : '这个分类下还没有内容';
+  }else{
+    $('empty').hidden = true;
+    $('list').innerHTML = f.map(it => {
+      const has = /^https?:\/\//i.test(it.url || '');
+      const host = hostOf(it.url) || '暂无链接';
+      const initial = (it.title || '?').trim().charAt(0);
+      const inner = `
+        <div class="avatar">${esc(initial)}</div>
+        <div class="meta">
+          <div class="tit">${esc(it.title)}</div>
+          ${it.desc ? `<div class="desc">${esc(it.desc)}</div>` : ''}
+          <div class="foot">
+            <span class="dom">${esc(host)}</span>
+            <span class="tag">${esc(it.cat)}</span>
+            ${has ? `<span class="go">打开<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>` : ''}
+          </div>
+        </div>`;
+      return has
+        ? `<a class="card" href="${esc(it.url)}" target="_blank" rel="noopener noreferrer">${inner}</a>`
+        : `<div class="card na">${inner}</div>`;
+    }).join('');
+  }
+
+}
+
+/* =========================================================
+   6. 交互
+   ========================================================= */
+$('chips').addEventListener('click', e => {
+  const b = e.target.closest('.chip');
+  if(!b) return;
+  state.active = b.dataset.cat;
+  render();
+});
+
+let qTimer = null;
+$('q').addEventListener('input', e => {
+  state.q = e.target.value;
+  $('clearQ').hidden = !state.q;
+  clearTimeout(qTimer);
+  qTimer = setTimeout(render, 120);
+});
+$('clearQ').addEventListener('click', () => {
+  state.q = ''; $('q').value = ''; $('clearQ').hidden = true; render(); $('q').focus();
+});
+$('btnReset').addEventListener('click', () => {
+  state.q = ''; state.active = '全部'; $('q').value = ''; $('clearQ').hidden = true; render();
+});
+
+$('btnRefresh').addEventListener('click', async e => {
+  const b = e.currentTarget;
+  b.classList.add('spin');
+  await load();
+  b.classList.remove('spin');
+});
+$('btnRetry').addEventListener('click', async e => {
+  e.stopPropagation();
+  const b = e.currentTarget; b.disabled = true; b.textContent = '重试中';
+  await load();
+  b.disabled = false; b.textContent = '重试';
+});
+
+/* =========================================================
+   7. 启动
+   ========================================================= */
+renderSkeleton();
+load();
+</script>
+</body>
+</html>
